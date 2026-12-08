@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171917">
+<meta name="description" content="Piano interaktif: mainkan dengan keyboard, mouse, atau sentuhan. Rekam permainanmu dan unduh sebagai WAV. Tanpa instalasi atau koneksi internet.">
+<title>ruangnada - Piano Interaktif</title>
+<style>
+:root{color-scheme:dark;--bg:#171917;--panel:#20231f;--inset:#191c18;--line:#353b31;--text:#f1f2e9;--muted:#a4ad9c;--accent:#d2e9a2;--accent-ink:#29351e;--red:#f2958c;--font:Inter,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.35}button,input,select{outline:none}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}button{color:inherit}a{color:inherit}.icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}[hidden]{display:none!important}.shell{max-width:1264px;padding:0 40px;margin:auto}.topbar{height:91px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:16px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-size:24px;letter-spacing:-1.2px;font-weight:650}.brandmark{height:31px;width:31px;display:flex;align-items:center;justify-content:center;gap:4px;transform:rotate(-12deg)}.brandmark i{display:block;width:5px;border-radius:3px;background:var(--accent)}.brandmark i:nth-child(1){height:15px}.brandmark i:nth-child(2){height:27px}.brandmark i:nth-child(3){height:20px}.brand span{color:var(--accent)}.header-right{display:flex;align-items:center;gap:25px}.status{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted)}.status-dot{width:6px;height:6px;border-radius:50%;background:#7c8575;display:inline-block}.status.ready .status-dot{background:var(--accent);box-shadow:0 0 0 4px #d2e9a210}.text-button{border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:12px;padding:10px 0;color:#d7dbd0}.text-button:hover{color:var(--accent)}.hero{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:38px 0 34px}.eyebrow{font-size:10px;font-weight:600;letter-spacing:2px;color:var(--muted);display:flex;align-items:center;gap:9px;margin:0 0 15px}.eyebrow:before{content:"";height:5px;width:5px;background:var(--accent);border-radius:50%}h1{margin:0;font-size:clamp(32px,4.15vw,52px);line-height:1.1;font-weight:500;letter-spacing:-2.2px}h1 em{font-family:Georgia,"Times New Roman",serif;font-weight:400;color:var(--accent)}.hero p{margin:15px 0 0;color:var(--muted);font-size:13px;line-height:1.65}.demo-button{display:flex;align-items:center;gap:13px;background:none;border:0;padding:12px 0 12px 16px;text-align:left;min-width:185px}.demo-button .play-disc{height:43px;width:43px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid #58644a;color:var(--accent);transition:background .2s,transform .2s}.demo-button:hover .play-disc{background:#d2e9a214;transform:scale(1.04)}.demo-button strong{font-size:12px;font-weight:500;display:block}.demo-button small{font-size:10px;color:var(--muted);display:block;margin-top:6px}.instrument{border:1px solid #424938;background:var(--panel);border-radius:18px;overflow:hidden;box-shadow:0 16px 50px #00000013}.instrument-header{display:flex;justify-content:space-between;align-items:center;padding:19px 25px 17px;border-bottom:1px solid var(--line);gap:12px}.instrument-title{display:flex;align-items:center;gap:10px}.instrument-title .icon{color:var(--accent);width:22px;height:22px}.instrument-title h2{font-size:14px;font-weight:500;margin:0;letter-spacing:-.2px}.small-tag{font-size:9px;color:#b9c1ad;padding:5px 8px;border:1px solid #444b3b;border-radius:5px;letter-spacing:.8px}.hardware-dots{display:flex;gap:5px}.hardware-dots i{height:4px;width:4px;border-radius:50%;background:#68725a}.control-strip{display:grid;grid-template-columns:1.15fr 1.25fr 1fr 1fr;align-items:center;padding:21px 25px 22px;gap:26px}.control-label{font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.control-label output{font-size:10px;letter-spacing:.3px;color:#c7cebe}.select-wrap{position:relative}.select-wrap .icon{position:absolute;right:0;top:3px;pointer-events:none;color:var(--muted);width:15px;height:15px}select{appearance:none;background:transparent;border:0;width:100%;font-size:12px;color:var(--text);padding:4px 25px 4px 0;cursor:pointer}select option{background:#20231f;color:var(--text)}.volume-control{display:flex;align-items:center;gap:12px;height:25px}.volume-control .icon{width:17px;height:17px;color:var(--muted)}input[type=range]{--fill:65%;appearance:none;-webkit-appearance:none;height:4px;border-radius:5px;background:linear-gradient(to right,var(--accent) 0%,var(--accent) var(--fill),#3e4538 var(--fill),#3e4538 100%);cursor:pointer;margin:0;width:100%;touch-action:pan-y}input[type=range]::-webkit-slider-thumb{appearance:none;width:11px;height:11px;background:var(--accent);border:2px solid #20231f;box-shadow:0 0 0 1px var(--accent);border-radius:50%}input[type=range]::-moz-range-thumb{width:8px;height:8px;background:var(--accent);border:2px solid #20231f;box-shadow:0 0 0 1px var(--accent);border-radius:50%}.octave-control{display:flex;align-items:center;justify-content:space-between;gap:6px;max-width:180px}.step-button{width:27px;height:26px;border:1px solid #414936;border-radius:6px;background:transparent;display:flex;align-items:center;justify-content:center;color:#ced4c6}.step-button .icon{width:13px;height:13px}.step-button:not(:disabled):hover{background:#343b2d}.octave-control output{font-size:12px;font-variant-numeric:tabular-nums}.sustain-control{display:flex;align-items:center;justify-content:space-between;gap:14px}.pedal-text{font-size:12px;color:#d6dccd;display:flex;align-items:center;gap:8px}.pedal-text .icon{width:18px;height:18px}.toggle{width:33px;height:19px;position:relative;border:0;border-radius:15px;background:#414837;padding:0;flex-shrink:0;transition:background .15s}.toggle:after{content:"";position:absolute;width:13px;height:13px;left:3px;top:3px;border-radius:50%;background:#aab39f;transition:transform .15s,background .15s}.toggle[aria-pressed=true]{background:var(--accent)}.toggle[aria-pressed=true]:after{transform:translateX(14px);background:#2b371f}.monitor{background:var(--inset);border:1px solid #333a2b;border-radius:9px;margin:0 25px 20px;display:flex;align-items:center;height:82px;padding:14px 20px;gap:24px;overflow:hidden}.note-monitor{width:190px;min-width:190px;border-right:1px solid var(--line)}.mini-label{color:#8f9c82;font-size:8px;text-transform:uppercase;letter-spacing:1.5px}.note-readout{font-family:Georgia,"Times New Roman",serif;font-size:28px;line-height:1.05;color:var(--accent);letter-spacing:-.5px;margin:4px 0 2px;white-space:nowrap}.note-detail{font-size:9px;color:var(--muted);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:175px}.wave{flex:1;position:relative;height:54px;min-width:40px}.wave canvas{width:100%;height:54px;display:block}.live-meter{width:96px;text-align:right;flex-shrink:0}.live-meter strong{font-size:18px;color:var(--accent);font-weight:400;font-variant-numeric:tabular-nums}.live-meter span{color:#7f8d70;font-size:10px}.live-meter small{display:block;color:#929f85;font-size:8px;letter-spacing:1.2px;margin-top:8px}.keyboard-shell{padding:0 17px;background:linear-gradient(#20231f,#1a1c19)}.keyboard-scroll{overflow-x:auto;overflow-y:hidden;border-radius:7px 7px 10px 10px;scrollbar-width:thin;scrollbar-color:#65734e #292e25;overscroll-behavior-x:contain;box-shadow:0 -5px 0 #131610}.keyboard-scroll::-webkit-scrollbar{height:8px}.keyboard-scroll::-webkit-scrollbar-track{background:#292e25}.keyboard-scroll::-webkit-scrollbar-thumb{background:#65734e;border-radius:5px}.keyboard{position:relative;height:220px;min-width:720px;width:100%;user-select:none;-webkit-user-select:none;touch-action:none;background:#121510;padding-bottom:5px;isolation:isolate}.white-keys{display:flex;height:100%;gap:2px;padding:0 1px}.piano-key{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;position:relative;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;border:0;transition:background .07s,box-shadow .07s;outline-offset:-4px!important}.white-key{flex:1;min-width:0;background:linear-gradient(90deg,#e6e6da 0%,#f5f4e9 10%,#f5f4e9 90%,#e6e5d7 100%);border-radius:0 0 6px 6px;box-shadow:inset 0 12px 10px -10px #0007,inset 0 -7px 0 #cfcebe,0 3px 1px #0009;color:#58604d;padding-bottom:17px}.white-key:hover{background:linear-gradient(90deg,#e3e7d5,#f2f5e9,#e5e9d6)}.white-key.active{background:linear-gradient(180deg,#c4d7a1,#d9ecb1);box-shadow:inset 0 10px 12px -8px #0007,inset 0 -3px 0 #a9be82;padding-bottom:13px;transform:translateY(3px);height:calc(100% - 3px)}.white-key.root .note-name{color:#6b7c47}.note-name{font-size:12px;font-weight:600;line-height:18px}.key-shortcut{font-size:10px;font-family:var(--font);font-weight:400;color:#8a907d;display:flex;align-items:center;justify-content:center;width:19px;height:18px;margin-top:7px;border:1px solid #c9cdbb;border-radius:4px;line-height:1}.root .note-name:before{content:"";display:block;width:4px;height:4px;background:#93a66b;border-radius:50%;margin:0 auto 7px}.black-key{position:absolute;top:0;height:61%;width:4.05%;z-index:2;background:linear-gradient(90deg,#191d18,#2d322a 40%,#292e26 65%,#11150f);box-shadow:inset 0 -6px 0 #0c100b,inset 0 0 0 1px #0d110b,0 6px 5px #1118;border-radius:0 0 5px 5px;transform:translateX(-50%);color:#bdc7b0;padding-bottom:13px}.black-key:after{content:"";position:absolute;left:5px;right:5px;top:6px;height:4px;background:#424a38;opacity:.25;border-radius:2px}.black-key .note-name{font-size:9px;color:#a6b198;line-height:14px}.black-key .key-shortcut{color:#8c977f;border-color:#4c5840;font-size:9px;height:16px;width:17px;margin-top:5px}.black-key:hover{background:linear-gradient(90deg,#232b1d,#3b4532,#20281a)}.black-key.active{background:linear-gradient(180deg,#526a36,#78944e);box-shadow:inset 0 -3px 0 #415c28,0 3px 3px #1118;transform:translate(-50%,2px);height:calc(61% - 2px)}.black-key.active .key-shortcut,.black-key.active .note-name{color:#ecf4df}.keyboard.hide-shortcuts .key-shortcut{visibility:hidden}.keyboard-footer{padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:10px;color:var(--muted)}.keyboard-footer .tip{display:flex;align-items:center;gap:8px;line-height:1.5}.keyboard-footer .tip .icon{width:15px;height:15px}.keyboard-footer kbd{font:9px var(--font);padding:3px 6px;border:1px solid #48503e;border-radius:4px;color:#d3dac9;margin-right:5px}.keyboard-options{display:flex;align-items:center;gap:18px;white-space:nowrap}.label-toggle{display:flex;align-items:center;gap:7px;font-size:10px;cursor:pointer}.label-toggle input{accent-color:var(--accent);width:12px;height:12px;margin:0}.keyboard-nav{padding:17px 24px 0;display:flex;align-items:center;gap:12px;font-size:9px;color:var(--muted)}.keyboard-nav label{white-space:nowrap}.keyboard-nav input{flex:1}.workspace{display:grid;grid-template-columns:1.45fr 1fr;gap:17px;margin:19px 0 0}.utility-card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:20px 23px}.card-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:19px}.section-title{font-size:12px;font-weight:500;margin:0;display:flex;align-items:center;gap:8px}.section-title .icon{width:15px;height:15px;color:var(--muted)}.card-caption{color:var(--muted);font-size:9px}.record-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.action-button{border:1px solid #47503d;background:transparent;border-radius:7px;height:35px;padding:0 13px;font-size:11px;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;transition:background .15s}.action-button:not(:disabled):hover{background:#30382a}.action-button .icon{width:14px;height:14px}.record-button{border-color:#6d5145;background:#3a2b25;color:#f0c2ac}.record-button:not(:disabled):hover{background:#4b332a}.record-dot{height:7px;width:7px;border-radius:50%;background:#eea786;display:inline-block;flex-shrink:0}.record-button.recording{background:#472927;border-color:#9b5e54;color:#ffc6bd}.record-button.recording .record-dot{background:#f2958c;border-radius:1px;animation:pulse 1s infinite}.timer{margin-left:auto;font-family:"SFMono-Regular",Consolas,monospace;font-size:24px;color:#dce2d3;letter-spacing:-1px;font-weight:400;font-variant-numeric:tabular-nums;min-width:63px;text-align:right}.timer.recording{color:var(--red)}.card-footnote{margin:13px 0 0;font-size:9px;line-height:1.6;color:#939e88;min-height:15px}.metronome-row{display:flex;align-items:center;gap:15px}.tempo-box{display:flex;align-items:baseline;gap:7px}.tempo-box input{width:56px;font-family:"SFMono-Regular",Consolas,monospace;font-size:25px;color:#dce2d3;background:none;border:0;border-bottom:1px solid transparent;padding:0;appearance:textfield;-moz-appearance:textfield}.tempo-box input::-webkit-inner-spin-button,.tempo-box input::-webkit-outer-spin-button{-webkit-appearance:none}.tempo-box input:focus{border-color:var(--accent)}.tempo-box span{font-size:8px;color:var(--muted);letter-spacing:1px}.beat-dots{display:flex;gap:7px;margin-left:auto}.beat-dots i{width:7px;height:7px;border-radius:50%;background:#3c4533;transition:background .05s,box-shadow .05s}.beat-dots i.active{background:var(--accent);box-shadow:0 0 0 4px #d2e9a210}.metro-button{height:33px;width:33px;background:#30392a;border:1px solid #4a583d;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--accent);flex-shrink:0}.metro-button:hover{background:#3a472f}.metro-button .icon{width:13px;height:13px}.tempo-slider{margin-top:19px!important}.bottom-tip{margin:26px 0 0;display:flex;align-items:center;justify-content:center;gap:8px;color:#a0ac93;font-size:10px;line-height:1.6;text-align:center}.bottom-tip .icon{width:14px;height:14px;color:var(--accent)}footer{padding:25px 0 24px;display:flex;align-items:center;justify-content:space-between;color:#77856b;font-size:9px;gap:12px}footer span:last-child{display:flex;align-items:center;gap:6px}footer .icon{height:11px;width:11px}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);z-index:100;max-width:calc(100% - 36px);width:max-content;background:#e3edcf;color:#28351e;border:1px solid #b7c99b;padding:12px 18px;border-radius:10px;box-shadow:0 8px 40px #0005;font-size:12px;line-height:1.6;opacity:0;transition:transform .2s,opacity .2s;pointer-events:none}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}dialog{border:1px solid #58634b;border-radius:18px;background:#22271e;color:var(--text);width:580px;max-width:calc(100% - 32px);padding:28px;box-shadow:0 20px 90px #0008}dialog::backdrop{background:#10150cd9;backdrop-filter:blur(5px)}.dialog-header{display:flex;align-items:center;justify-content:space-between}.dialog-header h2{font-size:23px;font-weight:500;letter-spacing:-.6px;margin:0}.close-button{border:0;background:transparent;padding:5px;display:flex;color:var(--muted)}dialog p{color:#b1bba5;font-size:12px;line-height:1.8;margin:20px 0}.shortcut-table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.7}.shortcut-table th,.shortcut-table td{border-bottom:1px solid #3c4533;padding:13px 0;text-align:left}.shortcut-table th{font-weight:400;color:#b1bba5;width:120px}.shortcut-table kbd{font-family:var(--font);display:inline-block;padding:2px 5px;border:1px solid #536144;border-radius:4px;color:var(--accent);margin:2px 1px;font-size:10px}.dialog-note{padding:12px 14px;background:#2c3424;border-radius:8px;font-size:10px!important;margin-bottom:0!important}.help-legend{display:flex;gap:8px;flex-wrap:wrap}.fullscreen-note{color:#79886c}.noscript{background:#452b23;padding:20px;text-align:center}@keyframes pulse{50%{opacity:.4}}@media(min-width:1450px){.shell{max-width:1330px}.hero{padding:47px 0 42px}.keyboard{height:250px}.control-strip{padding-top:25px;padding-bottom:25px}.workspace{margin-top:23px}.utility-card{padding:23px 25px}.bottom-tip{margin-top:32px}}@media(max-width:900px){.shell{padding:0 25px}.control-strip{gap:20px;grid-template-columns:1.25fr 1.1fr .9fr .9fr;padding-left:20px;padding-right:20px}.monitor{margin-left:20px;margin-right:20px}.utility-card{padding:18px}.record-row{gap:7px}.action-button{padding:0 10px}.timer{font-size:22px}.record-row .save-text{display:none}.keyboard-options{gap:11px}.keyboard-footer .tip span{max-width:230px}.workspace{grid-template-columns:1.25fr 1fr}.hero h1{font-size:42px}}@media(max-width:670px){.shell{padding:0 17px}.topbar{height:73px}.brand{font-size:22px}.header-right{gap:16px}.header-right .status{display:none}.text-button{font-size:11px}.hero{padding:29px 0 27px;gap:10px}.hero h1{font-size:38px;letter-spacing:-1.7px;max-width:270px;line-height:1.08}.hero p{font-size:11px;max-width:230px;margin-top:12px}.eyebrow{font-size:8px;letter-spacing:1.5px;margin-bottom:12px}.demo-button{min-width:0;padding:0}.demo-button>span:last-child{display:none}.demo-button .play-disc{width:42px;height:42px}.instrument{border-radius:13px}.instrument-header{padding:16px}.instrument-title h2{font-size:13px}.instrument-title .small-tag{display:none}.control-strip{grid-template-columns:1fr 1fr;gap:22px 28px;padding:20px 17px}.control-label{margin-bottom:10px}.sustain-control{height:26px}.octave-control{max-width:none}.monitor{margin:0 12px 17px;height:78px;padding:13px 14px;gap:13px}.note-monitor{width:117px;min-width:117px}.note-detail{max-width:108px;font-size:8px}.note-readout{font-size:25px}.live-meter{width:55px}.live-meter small{font-size:7px;letter-spacing:.6px}.wave{height:43px}.wave canvas{height:43px}.keyboard-shell{padding:0 8px}.keyboard{height:205px;min-width:720px}.keyboard-footer{padding:15px 16px;align-items:flex-start}.keyboard-footer .tip{font-size:9px}.keyboard-footer .tip span{max-width:165px}.keyboard-options>span{display:none}.label-toggle{font-size:9px}.keyboard-nav{padding:16px 16px 0}.workspace{grid-template-columns:1fr;gap:12px;margin-top:14px}.utility-card{padding:18px}.card-heading{margin-bottom:17px}.record-row .save-text{display:inline}.action-button{padding:0 12px}.timer{font-size:25px}.bottom-tip{font-size:9px;margin:22px 0 0;align-items:flex-start}.bottom-tip .icon{flex-shrink:0;margin-top:1px}footer{font-size:8px;padding:22px 0;line-height:1.6}footer span:last-child{max-width:135px;text-align:right}.beat-dots{gap:11px}.metronome-row{gap:19px}.tempo-slider{margin-top:20px!important}dialog{padding:22px}.shortcut-table th{width:90px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true"><defs>
+<symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M8 5v8h3V5m3 0v8h3V5M7 13v6m5-6v6m5-6v6"/></symbol>
+<symbol id="i-computer" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M7 15h10"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z" fill="currentColor" stroke-width="1"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-volume" viewBox="0 0 24 24"><path d="m11 4-5 5H3v6h3l5 5zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-pedal" viewBox="0 0 24 24"><path d="M4 17h16l-4-8H8zM8 20h8M12 4v5"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4"/></symbol>
+<symbol id="i-metro" viewBox="0 0 24 24"><path d="M8 3h6l5 18H3zM11 14l8-10M7 17h8"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v2"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</defs></svg>
+<noscript><div class="noscript">Aktifkan JavaScript di browser untuk memainkan piano ini.</div></noscript>
+<div class="shell">
+<header class="topbar">
+  <a class="brand" href="#main" aria-label="ruangnada, ke piano"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span><div>ruang<span>nada</span></div></a>
+  <div class="header-right"><div class="status" id="audioStatus" role="status"><i class="status-dot"></i><span id="audioStatusText">Klik tuts untuk mulai</span></div><button class="text-button" id="helpBtn"><svg class="icon"><use href="#i-computer"/></svg>Panduan bermain</button></div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="heroTitle"><div><div class="eyebrow">RUANG KECIL UNTUK BEREKSPRESI</div><h1 id="heroTitle">Temukan <em>nadamu.</em></h1><p>Tak perlu panggung. Cukup rasa ingin bermain.</p></div><button class="demo-button" id="demoBtn" aria-label="Dengarkan demo piano"><span class="play-disc"><svg class="icon"><use id="demoIcon" href="#i-play"/></svg></span><span><strong id="demoText">Dengarkan demo</strong><small>Sedikit inspirasi untuk memulai</small></span></button></section>
+  <section class="instrument" aria-label="Piano interaktif">
+    <div class="instrument-header"><div class="instrument-title"><svg class="icon"><use href="#i-keyboard"/></svg><h2>Piano Studio</h2><span class="small-tag">25 TUTS</span></div><div class="hardware-dots" aria-hidden="true"><i></i><i></i><i></i></div></div>
+    <div class="control-strip">
+      <div><label for="instrumentSelect" class="control-label">Warna suara</label><div class="select-wrap"><select id="instrumentSelect"><option value="warm">Piano hangat</option><option value="electric">Piano elektrik</option><option value="organ">Organ lembut</option></select><svg class="icon"><use href="#i-down"/></svg></div></div>
+      <div><label for="volume" class="control-label">Volume <output id="volumeValue" for="volume">65%</output></label><div class="volume-control"><svg class="icon"><use href="#i-volume"/></svg><input id="volume" type="range" min="0" max="100" value="65" aria-label="Volume piano"></div></div>
+      <div><div class="control-label">Rentang oktaf</div><div class="octave-control"><button class="step-button" id="octaveDown" aria-label="Turunkan satu oktaf" title="Turunkan oktaf ([)"><svg class="icon"><use href="#i-minus"/></svg></button><output id="octaveRange" aria-live="polite">C4 &ndash; C6</output><button class="step-button" id="octaveUp" aria-label="Naikkan satu oktaf" title="Naikkan oktaf (])"><svg class="icon"><use href="#i-plus"/></svg></button></div></div>
+      <div><div class="control-label">Sustain <span id="sustainState">MATI</span></div><div class="sustain-control"><span class="pedal-text"><svg class="icon"><use href="#i-pedal"/></svg>Tahan nada</span><button class="toggle" id="sustainBtn" aria-label="Aktifkan sustain" aria-pressed="false" title="Aktifkan sustain, atau tahan tombol Spasi"></button></div></div>
+    </div>
+    <div class="monitor"><div class="note-monitor"><div class="mini-label">NADA AKTIF</div><div class="note-readout" id="noteReadout" aria-label="Nada aktif">&mdash;</div><div class="note-detail" id="noteDetail">Satu tuts, satu cerita.</div></div><div class="wave"><canvas id="visualizer" aria-label="Visualisasi gelombang suara"></canvas></div><div class="live-meter"><strong id="activeCount">00</strong><span> / 25</span><small>NADA DITEKAN</small></div></div>
+    <div class="keyboard-shell"><div class="keyboard-scroll" id="keyboardScroll"><div class="keyboard" id="keyboard" tabindex="-1" role="group" aria-label="Tuts piano, gunakan tombol huruf atau klik. Panah untuk memindahkan fokus."><div class="white-keys" id="whiteKeys"></div></div></div></div>
+    <div class="keyboard-nav" id="keyboardNav" hidden><label for="keyboardPosition">Geser rentang tuts</label><input id="keyboardPosition" type="range" min="0" max="100" value="0" aria-label="Posisi tampilan tuts"><span aria-hidden="true">&harr;</span></div>
+    <div class="keyboard-footer"><div class="tip"><svg class="icon"><use href="#i-computer"/></svg><span>Klik, sentuh, atau mainkan lewat keyboard.</span></div><div class="keyboard-options"><span><kbd>Spasi</kbd> sustain</span><label class="label-toggle"><input type="checkbox" id="showLabels" checked>Label keyboard</label></div></div>
+  </section>
+  <div class="workspace">
+    <section class="utility-card" aria-labelledby="recordHeading"><div class="card-heading"><h2 class="section-title" id="recordHeading"><svg class="icon"><use href="#i-wave"/></svg>Rekam idemu</h2><span class="card-caption" id="recordStatus">Belum ada rekaman</span></div><div class="record-row"><button class="action-button record-button" id="recordBtn"><i class="record-dot"></i><span id="recordText">Rekam</span></button><button class="action-button" id="playBtn" disabled><svg class="icon"><use id="playIcon" href="#i-play"/></svg><span id="playText">Putar</span></button><button class="action-button" id="downloadBtn" disabled aria-label="Unduh rekaman sebagai WAV" title="Unduh rekaman WAV"><svg class="icon"><use href="#i-download"/></svg><span class="save-text" id="downloadText">WAV</span></button><output class="timer" id="recordTimer" aria-label="Durasi rekaman">00:00</output></div><p class="card-footnote" id="recordHint">Simpan momen kecilmu. Unduh sebelum menutup halaman.</p></section>
+    <section class="utility-card" aria-labelledby="metroHeading"><div class="card-heading"><h2 class="section-title" id="metroHeading"><svg class="icon"><use href="#i-metro"/></svg>Jaga ritmenya</h2><span class="card-caption">Birama 4/4</span></div><div class="metronome-row"><div class="tempo-box"><input id="tempoInput" type="number" min="40" max="200" value="90" step="1" aria-label="Tempo metronom, ketukan per menit"><span>BPM</span></div><div class="beat-dots" id="beats" aria-hidden="true"><i></i><i></i><i></i><i></i></div><button class="metro-button" id="metroBtn" aria-label="Mulai metronom" aria-pressed="false"><svg class="icon"><use id="metroIcon" href="#i-play"/></svg></button></div><input class="tempo-slider" type="range" min="40" max="200" value="90" id="tempoSlider" aria-label="Atur tempo metronom"></section>
+  </div>
+  <p class="bottom-tip"><svg class="icon"><use href="#i-spark"/></svg><span>Mulai sederhana: mainkan <strong>Z &middot; X &middot; C &middot; V &middot; B &middot; N &middot; M &middot; Q</strong> untuk tangga nada C mayor.</span></p>
+</main>
+<footer><span>Dibuat untuk bermain, bukan terburu-buru.</span><span><svg class="icon"><use href="#i-lock"/></svg>Tanpa akun. Semua di perangkatmu.</span></footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog id="helpDialog" aria-labelledby="helpTitle"><div class="dialog-header"><h2 id="helpTitle">Mulai dari satu nada.</h2><button class="close-button" id="closeHelp" aria-label="Tutup panduan"><svg class="icon"><use href="#i-close"/></svg></button></div><p>Klik atau sentuh tuts untuk bermain. Beberapa tuts bisa dibunyikan bersamaan. Di laptop, gunakan susunan tombol berikut:</p><table class="shortcut-table"><tbody><tr><th scope="row">Oktaf bawah</th><td><div class="help-legend"><span>Putih: <kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd><kbd>V</kbd><kbd>B</kbd><kbd>N</kbd><kbd>M</kbd></span><span>Hitam: <kbd>S</kbd><kbd>D</kbd><kbd>G</kbd><kbd>H</kbd><kbd>J</kbd></span></div></td></tr><tr><th scope="row">Oktaf atas</th><td><div class="help-legend"><span>Putih: <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd><kbd>R</kbd><kbd>T</kbd><kbd>Y</kbd><kbd>U</kbd><kbd>I</kbd></span><span>Hitam: <kbd>2</kbd><kbd>3</kbd><kbd>5</kbd><kbd>6</kbd><kbd>7</kbd></span></div></td></tr><tr><th scope="row">Sustain</th><td>Tahan <kbd>Spasi</kbd>, atau nyalakan sakelar Sustain.</td></tr><tr><th scope="row">Pindah oktaf</th><td><kbd>[</kbd> lebih rendah &nbsp; <kbd>]</kbd> lebih tinggi</td></tr><tr><th scope="row">Hentikan suara</th><td><kbd>Esc</kbd> menghentikan nada, pemutaran, dan metronom.</td></tr></tbody></table><p>Di ponsel, gunakan penggeser di bawah tuts untuk melihat nada lain. Dengan navigasi keyboard: Tab ke piano, panah untuk memilih tuts, lalu Enter atau Spasi untuk memainkannya.</p><p class="dialog-note">Suara disintesis langsung di browser, bukan sampel piano akustik. Rekaman maksimal 3 menit, tidak memakai mikrofon, dan hanya tersimpan selama halaman ini terbuka. WAV tidak menyertakan metronom.</p></dialog>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const names = ['C','C\u266f','D','D\u266f','E','F','F\u266f','G','G\u266f','A','A\u266f','B'];
+  const codes = ['KeyZ','KeyS','KeyX','KeyD','KeyC','KeyV','KeyG','KeyB','KeyH','KeyN','KeyJ','KeyM','KeyQ','Digit2','KeyW','Digit3','KeyE','KeyR','Digit5','KeyT','Digit6','KeyY','Digit7','KeyU','KeyI'];
+  const labels = ['Z','S','X','D','C','V','G','B','H','N','J','M','Q','2','W','3','E','R','5','T','6','Y','7','U','I'];
+  const keyMap = new Map(codes.map((code,index) => [code,index]));
+  const live = new Map(), visual = new Map(), sustained = new Set(), allVoices = new Set();
+  const pointers = new Map();
+  let baseMidi = 60, ctx = null, mixer = null, pendingResume = null;
+  let pedalLatched = false, pedalHeld = false, recording = false, recordingStart = 0;
+  let take = {notes:[],duration:0}, sequence = null, sequenceTimer = null, serial = 0;
+  let metroOn = false, metroTimer = null, nextBeat = 0, beatIndex = 0, beatUI = [], metroNodes = new Set();
+  let toastTimer = null, exporting = false, uiFrame = null;
+  const noteName = midi => names[midi % 12] + (Math.floor(midi / 12) - 1);
+  const frequency = midi => 440 * Math.pow(2,(midi - 69) / 12);
+  const clock = () => performance.now() / 1000;
+  const clamp = (value,min,max) => Math.min(max,Math.max(min,value));
+  const formatTime = t => `${String(Math.floor(t / 60)).padStart(2,'0')}:${String(Math.floor(t % 60)).padStart(2,'0')}`;
+  function toast(message) { $('toast').textContent = message; $('toast').classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.remove('show'),4200); }
+  function sliderFill(el) { el.style.setProperty('--fill',`${(Number(el.value)-Number(el.min))/(Number(el.max)-Number(el.min))*100}%`); }
+  document.querySelectorAll('input[type=range]').forEach(sliderFill);
+
+  // Lazy initialization keeps audio inside a user gesture and works offline.
+  async function ensureAudio() {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) throw new Error('Browser ini belum mendukung audio web. Buka dengan browser yang lebih baru.');
+    if (!ctx) {
+      ctx = new Audio({latencyHint:'interactive'});
+      mixer = createMixer(ctx,Number($('volume').value)/100,true);
+      ctx.onstatechange = updateAudioStatus;
+    }
+    if (ctx.state !== 'running') {
+      if (!pendingResume) pendingResume = ctx.resume().finally(() => { pendingResume = null; });
+      await pendingResume;
+    }
+    updateAudioStatus();
+    return ctx;
+  }
+  function updateAudioStatus() {
+    const ready = !!ctx && ctx.state === 'running';
+    $('audioStatus').classList.toggle('ready',ready);
+    $('audioStatusText').textContent = ready ? 'Audio aktif' : 'Klik tuts untuk mulai';
+  }
+  function createMixer(context,volume,withAnalyser = false) {
+    const input = context.createGain(), dry = context.createGain(), wet = context.createGain();
+    const verb = context.createConvolver(), compressor = context.createDynamicsCompressor(), master = context.createGain();
+    const buffer = context.createBuffer(2,Math.floor(context.sampleRate*.95),context.sampleRate);
+    let seed = 42;
+    for (let ch=0;ch<2;ch++) {
+      const data=buffer.getChannelData(ch);
+      for (let i=0;i<data.length;i++) { seed=(seed*16807)%2147483647; data[i]=(seed/2147483647*2-1)*Math.pow(1-i/data.length,3)*.24; }
+    }
+    verb.buffer=buffer; dry.gain.value=.9; wet.gain.value=.19;
+    compressor.threshold.value=-16; compressor.knee.value=18; compressor.ratio.value=5;
+    compressor.attack.value=.003; compressor.release.value=.18; master.gain.value=volume*.8;
+    input.connect(dry); dry.connect(compressor); input.connect(verb); verb.connect(wet); wet.connect(compressor); compressor.connect(master);
+    let analyser=null;
+    if (withAnalyser) { analyser=context.createAnalyser(); analyser.fftSize=2048; master.connect(analyser); analyser.connect(context.destination); }
+    else master.connect(context.destination);
+    return {input,master,analyser};
+  }
+  // Each key is a small additive synthesizer with a per-harmonic envelope.
+  // The same synthesis path is used for live audio, playback, and WAV export.
+  function createVoice(context,output,midi,preset,velocity,startAt) {
+    const start=Math.max(context.currentTime,startAt), sum=context.createGain(), envelope=context.createGain();
+    const filter=context.createBiquadFilter(), pan=context.createStereoPanner();
+    filter.type='lowpass'; filter.frequency.value=preset==='warm'?4300:preset==='electric'?6000:3200;
+    filter.Q.value=.35; pan.pan.value=clamp((midi-66)/90,-.35,.35);
+    sum.connect(filter); filter.connect(envelope); envelope.connect(pan); pan.connect(output);
+    envelope.gain.setValueAtTime(1,start);
+    const harmonics=preset==='organ'?[1,.45,.24,.15,.07]:preset==='electric'?[1,.18,.43,.04,.08]:[1,.34,.17,.075,.025,.012];
+    const oscs=[], gains=[];
+    harmonics.forEach((level,i) => {
+      const osc=context.createOscillator(), gain=context.createGain(), h=i+1;
+      osc.type='sine';
+      osc.frequency.value=frequency(midi)*h*(preset==='warm'?Math.sqrt(1+.000025*h*h):1);
+      if (i>0 && preset==='electric') osc.detune.value=i%2?1.5:-1.5;
+      const peak=.19*level*velocity, attack=preset==='organ'?.018:.006;
+      gain.gain.setValueAtTime(.00001,start); gain.gain.linearRampToValueAtTime(peak,start+attack);
+      if (preset!=='organ') { const decay=clamp(5.8-(midi-48)*.045,2.1,7)/(1+i*.5); gain.gain.exponentialRampToValueAtTime(.00001,start+decay); }
+      osc.connect(gain); gain.connect(sum); osc.start(start); oscs.push(osc); gains.push(gain);
+    });
+    let releasedAt=Infinity, cleaned=false;
+    const voice={midi,preset,start,recordNote:null,release(at=context.currentTime,fast=false) {
+      if (cleaned || at>=releasedAt) return;
+      if (at<start) {
+        releasedAt=at; envelope.gain.cancelScheduledValues(context.currentTime);
+        envelope.gain.setValueAtTime(.00001,context.currentTime);
+        oscs.forEach(osc=>{try{osc.stop(context.currentTime);}catch(_){}});return;
+      }
+      const time=Math.max(context.currentTime,at,start), release=fast?.035:preset==='organ'?.12:preset==='electric'?.35:.23;
+      releasedAt=time;
+      envelope.gain.cancelScheduledValues(time); envelope.gain.setValueAtTime(1,time);
+      envelope.gain.exponentialRampToValueAtTime(.00001,time+release);
+      oscs.forEach(osc => { try { osc.stop(time+release+.025); } catch (_) {} });
+    }};
+    oscs[0].onended=() => {
+      if(cleaned)return; cleaned=true;
+      oscs.forEach(osc => osc.disconnect()); gains.forEach(gain => gain.disconnect());
+      sum.disconnect(); filter.disconnect(); envelope.disconnect(); pan.disconnect(); allVoices.delete(voice);
+      if(sequence) sequence.voices.delete(voice);
+    };
+    if (context===ctx) allVoices.add(voice);
+    return voice;
+  }
+  function captureRelease(voice) {
+    if (voice.recordNote && voice.recordNote.end===null) voice.recordNote.end=Math.max(voice.recordNote.start+.035,clock()-recordingStart);
+  }
+  function releaseVoice(voice,fast=false) { captureRelease(voice); sustained.delete(voice); voice.release(ctx.currentTime,fast); }
+  async function startLive(source,midi,velocity=.8) {
+    if (live.has(source)) return;
+    const held={midi,voice:null}; live.set(source,held); visual.set(source,midi); updateKeys();
+    try {
+      await ensureAudio();
+      if (live.get(source)!==held) return; // A very quick tap may end while audio resumes.
+      if (allVoices.size>=48) { const oldest=allVoices.values().next().value; if(oldest)releaseVoice(oldest,true); }
+      held.voice=createVoice(ctx,mixer.input,midi,$('instrumentSelect').value,velocity,ctx.currentTime);
+      if (recording) {
+        const item={midi,preset:$('instrumentSelect').value,velocity,start:clock()-recordingStart,end:null};
+        take.notes.push(item); held.voice.recordNote=item;
+        if (take.notes.length>=4000) { stopRecording(); toast('Batas 4.000 nada tercapai. Rekaman sudah dihentikan.'); }
+      }
+    } catch(error) {
+      live.delete(source); visual.delete(source); updateKeys(); toast(error.message || 'Audio belum bisa diaktifkan. Coba klik tuts lagi.');
+    }
+  }
+  function endLive(source,force=false) {
+    const held=live.get(source); if(!held)return;
+    live.delete(source); visual.delete(source);
+    if(held.voice) { if(!force && (pedalHeld||pedalLatched)) sustained.add(held.voice); else releaseVoice(held.voice,force); }
+    updateKeys();
+  }
+  function releaseAllLive() {
+    [...live.keys()].forEach(source => endLive(source,true));
+    [...sustained].forEach(voice => releaseVoice(voice,true));
+    pointers.clear(); pedalHeld=false; updatePedal();
+  }
+  function updatePedal() {
+    const active=pedalLatched||pedalHeld;
+    $('sustainBtn').setAttribute('aria-pressed',String(active));
+    $('sustainBtn').setAttribute('aria-label',active?'Matikan sustain':'Aktifkan sustain');
+    $('sustainState').textContent=active?'AKTIF':'MATI';
+    $('sustainState').style.color=active?'var(--accent)':'';
+    if(!active && ctx) [...sustained].forEach(voice => releaseVoice(voice));
+  }
+  function chordName(midis) {
+    const pcs=[...new Set(midis.map(m=>m%12))];
+    if(pcs.length!==3)return null;
+    for(const root of pcs) {
+      const intervals=pcs.map(p=>(p-root+12)%12).sort((a,b)=>a-b).join(',');
+      if(intervals==='0,4,7')return names[root]+' mayor';
+      if(intervals==='0,3,7')return names[root]+' minor';
+    }
+    return null;
+  }
+  function updateKeys() {
+    const notes=[...new Set(visual.values())].sort((a,b)=>a-b), active=new Set(notes);
+    document.querySelectorAll('.piano-key').forEach(key=>{ const on=active.has(Number(key.dataset.midi)); key.classList.toggle('active',on); key.setAttribute('aria-pressed',String(on)); });
+    $('activeCount').textContent=String(notes.length).padStart(2,'0');
+    if(!notes.length) { $('noteReadout').textContent='\u2014'; $('noteDetail').textContent='Satu tuts, satu cerita.'; return; }
+    $('noteReadout').textContent=chordName(notes)||noteName(notes[notes.length-1]);
+    $('noteDetail').textContent=notes.length===1?frequency(notes[0]).toLocaleString('id-ID',{maximumFractionDigits:1})+' Hz':notes.map(noteName).join(' \u00b7 ');
+  }
+  function renderKeyboard() {
+    $('whiteKeys').replaceChildren(); $('keyboard').querySelectorAll('.black-key').forEach(key=>key.remove());
+    let whiteIndex=0;
+    for(let i=0;i<25;i++) {
+      const midi=baseMidi+i, black=[1,3,6,8,10].includes(midi%12), button=document.createElement('button');
+      button.type='button';button.className='piano-key '+(black?'black-key':'white-key')+(midi%12===0?' root':'');
+      button.dataset.midi=String(midi); button.tabIndex=i===0?0:-1;
+      button.setAttribute('aria-label',`${noteName(midi)}, tombol ${labels[i]}`);button.setAttribute('aria-pressed','false');
+      button.setAttribute('aria-keyshortcuts',labels[i]);
+      const name=document.createElement('span'); name.className='note-name'; name.textContent=midi%12===0?noteName(midi):names[midi%12];
+      const shortcut=document.createElement('kbd');shortcut.className='key-shortcut';shortcut.textContent=labels[i];
+      button.append(name,shortcut);
+      if(black){button.style.left=(whiteIndex/15*100)+'%';$('keyboard').append(button);}else{$('whiteKeys').append(button);whiteIndex++;}
+      // Assistive technology may issue click without pointer or keyboard events.
+      button.addEventListener('click',event=>{if(event.detail===0 && !live.has('focus:Enter') && !live.has('focus:Space')){const source='assist:'+serial++;startLive(source,midi);setTimeout(()=>endLive(source),250);}});
+    }
+    $('octaveRange').textContent=noteName(baseMidi)+' \u2013 '+noteName(baseMidi+24);
+    $('octaveDown').disabled=baseMidi<=36; $('octaveUp').disabled=baseMidi>=84;
+    updateKeys();requestAnimationFrame(syncScroll);
+  }
+  function changeOctave(delta) { const next=clamp(baseMidi+delta*12,36,84); if(next===baseMidi)return;releaseAllLive();baseMidi=next;renderKeyboard(); }
+  function syncScroll() {
+    const el=$('keyboardScroll'),overflow=el.scrollWidth-el.clientWidth;
+    $('keyboardNav').hidden=overflow<2;
+    $('keyboardPosition').value=overflow>0?String(el.scrollLeft/overflow*100):'0'; sliderFill($('keyboardPosition'));
+  }
+  $('keyboardPosition').addEventListener('input',()=>{const el=$('keyboardScroll');el.scrollLeft=(el.scrollWidth-el.clientWidth)*Number($('keyboardPosition').value)/100;sliderFill($('keyboardPosition'));});
+  $('keyboardScroll').addEventListener('scroll',syncScroll,{passive:true});
+  new ResizeObserver(syncScroll).observe($('keyboardScroll'));
+  function keyAt(x,y) {const target=document.elementFromPoint(x,y);return target&&target.closest('.piano-key');}
+  $('keyboard').addEventListener('pointerdown',event=>{
+    if(event.pointerType==='mouse' && event.button!==0)return;
+    const key=event.target.closest('.piano-key');if(!key)return;
+    event.preventDefault(); const source='pointer:'+event.pointerId,midi=Number(key.dataset.midi);
+    pointers.set(event.pointerId,midi);$('keyboard').setPointerCapture(event.pointerId);
+    startLive(source,midi,event.pointerType==='pen' && event.pressure>0?clamp(event.pressure,.3,1):.82);
+  });
+  $('keyboard').addEventListener('pointermove',event=>{
+    if(!pointers.has(event.pointerId))return;
+    const key=keyAt(event.clientX,event.clientY),midi=key?Number(key.dataset.midi):null;
+    if(pointers.get(event.pointerId)===midi)return;
+    endLive('pointer:'+event.pointerId);pointers.set(event.pointerId,midi);
+    if(midi!==null)startLive('pointer:'+event.pointerId,midi);
+  });
+  function endPointer(event){if(!pointers.has(event.pointerId))return;endLive('pointer:'+event.pointerId,event.type==='pointercancel');pointers.delete(event.pointerId);}
+  ['pointerup','pointercancel','lostpointercapture'].forEach(type=>$('keyboard').addEventListener(type,endPointer));
+  $('keyboard').addEventListener('contextmenu',event=>event.preventDefault());
+  const editable=target=>target instanceof HTMLElement && (target.isContentEditable || !!target.closest('input,select,textarea'));
+  document.addEventListener('keydown',event=>{
+    if($('helpDialog').open)return;
+    if(event.code==='Escape'){event.preventDefault();panic();toast('Semua suara dihentikan.');return;}
+    if(event.ctrlKey||event.metaKey||event.altKey||editable(event.target)||event.repeat)return;
+    const focused=event.target.closest && event.target.closest('.piano-key');
+    if(focused && ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.code)){
+      event.preventDefault();const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:12,ArrowDown:-12}[event.code];
+      const midi=clamp(Number(focused.dataset.midi)+delta,baseMidi,baseMidi+24),next=$('keyboard').querySelector(`[data-midi="${midi}"]`);
+      focused.tabIndex=-1;next.tabIndex=0;next.focus();return;
+    }
+    if(focused && (event.code==='Space'||event.code==='Enter')){event.preventDefault();startLive('focus:'+event.code,Number(focused.dataset.midi));return;}
+    if(event.code==='Space'){
+      if(event.target.closest && event.target.closest('button,a'))return;
+      event.preventDefault();pedalHeld=true;updatePedal();return;
+    }
+    if(event.code==='BracketLeft'||event.code==='BracketRight'){event.preventDefault();changeOctave(event.code==='BracketLeft'?-1:1);return;}
+    if(keyMap.has(event.code)){
+      event.preventDefault();
+      if(!focused && event.target.closest && event.target.closest('button,a')) $('keyboard').focus({preventScroll:true});
+      startLive('key:'+event.code,baseMidi+keyMap.get(event.code));
+    }
+  });
+  document.addEventListener('keyup',event=>{
+    endLive('key:'+event.code);endLive('focus:'+event.code);
+    if(event.code==='Space' && pedalHeld){event.preventDefault();pedalHeld=false;updatePedal();}
+  });
+  $('octaveDown').onclick=()=>changeOctave(-1);$('octaveUp').onclick=()=>changeOctave(1);
+  $('sustainBtn').onclick=()=>{pedalLatched=!pedalLatched;updatePedal();};
+  $('volume').addEventListener('input',()=>{sliderFill($('volume'));$('volumeValue').textContent=$('volume').value+'%';if(mixer){mixer.master.gain.cancelScheduledValues(ctx.currentTime);mixer.master.gain.setTargetAtTime(Number($('volume').value)/100*.8,ctx.currentTime,.015);}});
+  $('showLabels').onchange=()=>$('keyboard').classList.toggle('hide-shortcuts',!$('showLabels').checked);
+
+  // Record note events rather than microphone input; synthesize a stereo WAV on export.
+  function refreshRecordUI() {
+    $('recordBtn').classList.toggle('recording',recording);$('recordTimer').classList.toggle('recording',recording);
+    $('recordText').textContent=recording?'Selesai':take.notes.length?'Rekam baru':'Rekam';
+    const ready=take.notes.length>0 && !recording;
+    $('playBtn').disabled=!ready;$('downloadBtn').disabled=!ready||exporting;
+    $('recordStatus').textContent=recording?'Merekam...':ready?take.notes.length+' nada tersimpan':'Belum ada rekaman';
+    $('recordHint').textContent=recording?'Mainkan piano. Maksimal 3 menit, tanpa mikrofon.':ready?'Rekaman hanya di halaman ini. Unduh WAV agar tidak hilang.':'Simpan momen kecilmu. Unduh sebelum menutup halaman.';
+  }
+  async function startRecording() {
+    try {
+      await ensureAudio();
+      stopPlayback();releaseAllLive();
+      take={notes:[],duration:0};recordingStart=clock();recording=true;$('recordTimer').textContent='00:00';refreshRecordUI();
+    }catch(error){toast(error.message);}
+  }
+  function stopRecording() {
+    if(!recording)return;
+    take.duration=Math.min(180,clock()-recordingStart);
+    take.notes.forEach(note=>{if(note.end===null)note.end=Math.max(note.start+.035,take.duration);});
+    recording=false;releaseAllLive();
+    if(take.notes.length)take.duration=Math.max(take.duration,...take.notes.map(note=>note.end));
+    $('recordTimer').textContent=formatTime(take.duration);refreshRecordUI();
+  }
+  $('recordBtn').onclick=()=>{
+    if(recording){stopRecording();return;}
+    if(take.notes.length && !window.confirm('Mulai rekaman baru? Rekaman sebelumnya akan diganti. Pilih Batal untuk mengunduh WAV terlebih dahulu.'))return;
+    startRecording();
+  };
+  function stopPlayback() {
+    clearInterval(sequenceTimer);sequenceTimer=null;
+    if(sequence){sequence.voices.forEach(voice=>voice.release(ctx.currentTime,true));sequence=null;}
+    [...visual.keys()].filter(source=>source.startsWith('seq:')).forEach(source=>visual.delete(source));updateKeys();
+    $('playIcon').setAttribute('href','#i-play');$('playText').textContent='Putar';
+    $('demoIcon').setAttribute('href','#i-play');$('demoText').textContent='Dengarkan demo';$('demoBtn').setAttribute('aria-label','Dengarkan demo piano');
+    if(!recording)$('recordTimer').textContent=formatTime(take.duration);
+  }
+  async function playSequence(data,kind) {
+    try {
+      await ensureAudio();if(recording)stopRecording();stopPlayback();releaseAllLive();
+      const notes=data.notes.map((note,i)=>({...note,id:'seq:'+i})).sort((a,b)=>a.start-b.start);
+      const events=notes.flatMap(note=>[{time:note.start,on:true,note},{time:note.end,on:false,note}]).sort((a,b)=>a.time-b.time || Number(a.on)-Number(b.on));
+      sequence={notes,events,kind,start:ctx.currentTime+.08,duration:data.duration,index:0,visualIndex:0,voices:new Set()};
+      if(kind==='take'){$('playIcon').setAttribute('href','#i-stop');$('playText').textContent='Hentikan';}
+      else{$('demoIcon').setAttribute('href','#i-stop');$('demoText').textContent='Hentikan demo';$('demoBtn').setAttribute('aria-label','Hentikan demo piano');}
+      const schedule=()=>{
+        if(!sequence)return;
+        const s=sequence,elapsed=ctx.currentTime-s.start;
+        while(s.index<s.notes.length && s.notes[s.index].start<elapsed+.15){
+          const note=s.notes[s.index++],voice=createVoice(ctx,mixer.input,note.midi,note.preset,note.velocity,s.start+note.start);
+          voice.release(s.start+note.end);s.voices.add(voice);
+        }
+        if(elapsed>s.duration+.6)stopPlayback();
+      };
+      schedule();sequenceTimer=setInterval(schedule,25);
+    }catch(error){stopPlayback();toast(error.message||'Pemutaran belum bisa dimulai.');}
+  }
+  $('playBtn').onclick=()=>{if(sequence && sequence.kind==='take')stopPlayback();else if(take.notes.length)playSequence(take,'take');};
+  function demoTake() {
+    const notes=[],beat=.39,groups=[[60,64,67,71],[57,60,64,69],[53,57,60,64],[55,59,62,67]];
+    groups.forEach((group,g)=>{
+      group.forEach((midi,i)=>notes.push({midi,preset:'warm',velocity:.72,start:g*beat*4+i*beat,end:g*beat*4+i*beat+1.05}));
+      notes.push({midi:group[0]-12,preset:'warm',velocity:.54,start:g*beat*4,end:g*beat*4+1.7});
+    });
+    [60,64,67,72].forEach(midi=>notes.push({midi,preset:'warm',velocity:.65,start:beat*16,end:beat*16+1.7}));
+    return {notes,duration:beat*16+1.7};
+  }
+  $('demoBtn').onclick=()=>{if(sequence && sequence.kind==='demo')stopPlayback();else playSequence(demoTake(),'demo');};
+  function encodeWav(buffer) {
+    const channels=buffer.numberOfChannels,length=buffer.length,bytes=length*channels*2;
+    const data=new ArrayBuffer(44+bytes),view=new DataView(data);
+    const text=(offset,string)=>{for(let i=0;i<string.length;i++)view.setUint8(offset+i,string.charCodeAt(i));};
+    text(0,'RIFF');view.setUint32(4,36+bytes,true);text(8,'WAVE');text(12,'fmt ');view.setUint32(16,16,true);
+    view.setUint16(20,1,true);view.setUint16(22,channels,true);view.setUint32(24,buffer.sampleRate,true);
+    view.setUint32(28,buffer.sampleRate*channels*2,true);view.setUint16(32,channels*2,true);view.setUint16(34,16,true);text(36,'data');view.setUint32(40,bytes,true);
+    const arrays=Array.from({length:channels},(_,ch)=>buffer.getChannelData(ch));let offset=44;
+    for(let i=0;i<length;i++)for(let ch=0;ch<channels;ch++){const sample=clamp(arrays[ch][i],-1,1);view.setInt16(offset,sample<0?sample*32768:sample*32767,true);offset+=2;}
+    return new Blob([data],{type:'audio/wav'});
+  }
+  $('downloadBtn').onclick=async()=>{
+    if(exporting||recording||!take.notes.length)return;
+    const Offline=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+    if(!Offline){toast('Ekspor audio tidak didukung browser ini. Coba browser lain.');return;}
+    exporting=true;refreshRecordUI();$('downloadText').textContent='...';
+    const snapshot={notes:take.notes.map(note=>({...note})),duration:take.duration};
+    try {
+      const offline=new Offline(2,Math.ceil((snapshot.duration+1.5)*44100),44100),out=createMixer(offline,Number($('volume').value)/100);
+      snapshot.notes.forEach(note=>{const voice=createVoice(offline,out.input,note.midi,note.preset,note.velocity,note.start);voice.release(note.end);});
+      const result=await offline.startRendering(),blob=encodeWav(result),url=URL.createObjectURL(blob),link=document.createElement('a');
+      const stamp=new Date().toISOString().slice(0,19).replace(/[:T]/g,'-');link.href=url;link.download='ruangnada-'+stamp+'.wav';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+      toast('WAV siap diunduh. Rekaman tidak menyertakan metronom.');
+    }catch(error){console.error(error);toast('WAV belum berhasil dibuat. Coba rekaman yang lebih pendek.');}
+    finally{exporting=false;refreshRecordUI();$('downloadText').textContent='WAV';}
+  };
+
+  function setTempo(value) {const parsed=Number(value);const bpm=Number.isFinite(parsed)?clamp(Math.round(parsed),40,200):90;$('tempoInput').value=String(bpm);$('tempoSlider').value=String(bpm);sliderFill($('tempoSlider'));}
+  $('tempoSlider').oninput=()=>setTempo($('tempoSlider').value);$('tempoInput').onchange=()=>setTempo($('tempoInput').value);
+  function stopMetronome() {
+    metroOn=false;clearInterval(metroTimer);metroTimer=null;beatUI=[];
+    metroNodes.forEach(node=>{try{node.stop();}catch(_){}});metroNodes.clear();
+    $('metroBtn').setAttribute('aria-pressed','false');$('metroBtn').setAttribute('aria-label','Mulai metronom');$('metroIcon').setAttribute('href','#i-play');
+    [...$('beats').children].forEach(dot=>dot.classList.remove('active'));
+  }
+  async function startMetronome() {
+    try {
+      await ensureAudio();if(metroOn)return;metroOn=true;nextBeat=ctx.currentTime+.06;beatIndex=0;
+      $('metroBtn').setAttribute('aria-pressed','true');$('metroBtn').setAttribute('aria-label','Hentikan metronom');$('metroIcon').setAttribute('href','#i-stop');
+      const schedule=()=>{
+        if(!metroOn)return;
+        while(nextBeat<ctx.currentTime+.12){
+          const osc=ctx.createOscillator(),gain=ctx.createGain(),strong=beatIndex%4===0;
+          osc.frequency.value=strong?1400:950;gain.gain.setValueAtTime(.12,nextBeat);gain.gain.exponentialRampToValueAtTime(.00001,nextBeat+.045);
+          osc.connect(gain);gain.connect(mixer.master);osc.start(nextBeat);osc.stop(nextBeat+.05);metroNodes.add(osc);
+          osc.onended=()=>{osc.disconnect();gain.disconnect();metroNodes.delete(osc);};
+          beatUI.push({time:nextBeat,beat:beatIndex%4});nextBeat+=60/clamp(Number($('tempoInput').value)||90,40,200);beatIndex++;
+        }
+      };
+      schedule();metroTimer=setInterval(schedule,25);
+    }catch(error){stopMetronome();toast(error.message);}
+  }
+  $('metroBtn').onclick=()=>{if(metroOn)stopMetronome();else startMetronome();};
+  function panic() {if(recording)stopRecording();stopPlayback();releaseAllLive();pedalLatched=false;pedalHeld=false;updatePedal();stopMetronome();}
+  window.addEventListener('blur',()=>{if(recording)stopRecording();stopPlayback();releaseAllLive();stopMetronome();});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)panic();});
+  window.addEventListener('pagehide',panic);
+  window.addEventListener('beforeunload',event=>{if(recording||take.notes.length){event.preventDefault();event.returnValue='';}});
+  $('helpBtn').onclick=()=>{releaseAllLive();$('helpDialog').showModal();};$('closeHelp').onclick=()=>$('helpDialog').close();
+  $('helpDialog').addEventListener('click',event=>{if(event.target===$('helpDialog')){const r=$('helpDialog').getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)$('helpDialog').close();}});
+
+  const canvas=$('visualizer'),brush=canvas.getContext('2d'),waveData=new Uint8Array(2048);let canvasW=0,canvasH=0,lastBeat=-1,lastUI=0;
+  function sizeCanvas(){const rect=canvas.getBoundingClientRect(),ratio=Math.min(window.devicePixelRatio||1,2);canvasW=rect.width;canvasH=rect.height;canvas.width=Math.round(canvasW*ratio);canvas.height=Math.round(canvasH*ratio);brush.setTransform(ratio,0,0,ratio,0,0);}
+  new ResizeObserver(sizeCanvas).observe(canvas);
+  function drawWave(){
+    brush.clearRect(0,0,canvasW,canvasH);brush.strokeStyle='#34402b';brush.lineWidth=.5;
+    brush.beginPath();brush.moveTo(0,canvasH/2);brush.lineTo(canvasW,canvasH/2);brush.stroke();
+    for(let x=10;x<canvasW;x+=22){brush.fillStyle='#3c482f';brush.fillRect(x,canvasH/2-1,1,2);}
+    if(mixer){mixer.analyser.getByteTimeDomainData(waveData);brush.lineWidth=1.4;brush.strokeStyle='#badb89';brush.beginPath();for(let i=0;i<512;i++){const x=i/511*canvasW,y=canvasH/2+(waveData[i*2]-128)/128*canvasH*1.4;if(i===0)brush.moveTo(x,y);else brush.lineTo(x,y);}brush.stroke();}
+  }
+  function frame(timestamp){
+    if(timestamp-lastUI>30){lastUI=timestamp;drawWave();
+      if(recording){const elapsed=clock()-recordingStart;$('recordTimer').textContent=formatTime(elapsed);if(elapsed>=180){stopRecording();toast('Rekaman 3 menit selesai. Unduh WAV untuk menyimpannya.');}}
+      if(sequence && ctx){const s=sequence,elapsed=ctx.currentTime-s.start;let changed=false;while(s.visualIndex<s.events.length && s.events[s.visualIndex].time<=elapsed){const e=s.events[s.visualIndex++];if(e.on)visual.set(e.note.id,e.note.midi);else visual.delete(e.note.id);changed=true;}if(changed)updateKeys();if(s.kind==='take')$('recordTimer').textContent=formatTime(clamp(elapsed,0,s.duration));}
+      if(metroOn && ctx){while(beatUI.length && beatUI[0].time<=ctx.currentTime){const beat=beatUI.shift();lastBeat=beat.time;[...$('beats').children].forEach((dot,index)=>dot.classList.toggle('active',index===beat.beat));}if(ctx.currentTime-lastBeat>.13)[...$('beats').children].forEach(dot=>dot.classList.remove('active'));}
+    }
+    uiFrame=requestAnimationFrame(frame);
+  }
+  renderKeyboard();sizeCanvas();uiFrame=requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
